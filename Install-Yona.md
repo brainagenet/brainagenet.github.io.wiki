@@ -118,8 +118,6 @@ $ JAVA_HOME=/usr/java/jdk1.8.0 YONA_HOME=/data/yona/data _JAVA_OPTIONS="-Dhttp.p
 
 위의 명령어로 실행을 시킨 후, 브라우져를 열어 접속을 하면 사이트 관리자 계정을 생성하는 화면이 열립니다.
 
-![yona-install-01.png](https://collab.oyarr.com/files/143)
-
 | key | value |
 | --- | --- |
 | 아이디 | admin |
@@ -274,11 +272,6 @@ echo "stop Yona($pid)..."
 kill -9 $pid
 rm -rf /data/yona/data/RUNNING_PID
 ```
-
-이제 접속하면 아래와 같은 화면을 보실 수 있습니다.
-
-![yona-install-02.png](https://collab.oyarr.com/files/144)
-
 
 #### Upgrade 
 
