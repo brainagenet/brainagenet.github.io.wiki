@@ -13,7 +13,9 @@ Yona는 Play Framework 으로 개발되어 있는 Java Application 입니다. �
 ```bash
 # as root or sudo user
 $ sudo mkdir -p /usr/java/src && cd /usr/java/src
-$ sudo wget --no-check-certificate --no-cookies --header "Cookie: oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u102-b14/jdk-8u102-linux-x64.tar.gz
+$ sudo wget --no-check-certificate --no-cookies \
+    --header "Cookie: oraclelicense=accept-securebackup-cookie" \
+    http://download.oracle.com/otn-pub/java/jdk/8u102-b14/jdk-8u102-linux-x64.tar.gz
 $ sudo tar xvzf jdk-8u102-linux-x64.tar.gz
 $ sudo mv jdk1.8.0_102 .. && cd ..
 $ sudo ln -s ./jdk1.8.0_102 jdk1.8.0
