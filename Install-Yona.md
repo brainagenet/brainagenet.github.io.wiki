@@ -118,6 +118,8 @@ $ JAVA_HOME=/usr/java/jdk1.8.0 YONA_HOME=/data/yona/data _JAVA_OPTIONS="-Dhttp.p
 
 위의 명령어로 실행을 시킨 후, 브라우져를 열어 접속을 하면 사이트 관리자 계정을 생성하는 화면이 열립니다.
 
+![yona-install-01.png](https://collab.oyarr.com/files/143)
+
 | key | value |
 | --- | --- |
 | 아이디 | admin |
@@ -197,7 +199,7 @@ db.default.statementsCacheSize=1000
 # as yona
 $ cd /data/yona/engine/yona-1.0.4
 $ JAVA_HOME=/usr/java/jdk1.8.0 YONA_HOME=/data/yona/data _JAVA_OPTIONS="-Dhttp.port=39000" bin/yona
-# $ JAVA_HOME=/usr/java/jdk1.8.0 YONA_HOME=/home/yona/data _JAVA_OPTIONS="-Dhttp.port=39000 -Dconfig.file=/home/yona/data/conf/application.conf -Dlogger.file=/home/yona/data/conf/application-logger.xml" bin/yona
+# $ JAVA_HOME=/usr/java/jdk1.8.0 YONA_HOME=/data/yona/data _JAVA_OPTIONS="-Dhttp.port=39000 -Dconfig.file=/data/yona/data/conf/application.conf -Dlogger.file=/data/yona/data/conf/application-logger.xml" bin/yona
 ```
 
 > 참고로 이렇게 `data` 디렉토리를 별도로 분리하는 목적은 Yona Upgrade시 Migration의 편리성 때문입니다. 쉽게 관리하기 위해 위와 같은 작업을 하는 것입니다. 실행되는 데로 그냥 쓰실 경우에는 위의 작업을 수행할 필요가 없습니다.
@@ -235,8 +237,8 @@ JAVA_OPTS="${JAVA_OPTS} -Djava.awt.headless=true"
 JAVA_OPTS="${JAVA_OPTS} -Djava.net.preferIPv4Stack=true"
 JAVA_OPTS="${JAVA_OPTS} -Dhttp.port=39000"
 JAVA_OPTS="${JAVA_OPTS} -Dyona.home=${YONA_HOME}"
-# JAVA_OPTS="${JAVA_OPTS} -Dconfig.file=/home/yona/data/conf/application.conf"
-# JAVA_OPTS="${JAVA_OPTS} -Dlogger.file=/home/yona/data/conf/application-logger.xml"
+# JAVA_OPTS="${JAVA_OPTS} -Dconfig.file=/data/yona/data/conf/application.conf"
+# JAVA_OPTS="${JAVA_OPTS} -Dlogger.file=/data/yona/data/conf/application-logger.xml"
 export JAVA_OPTS
 
 nohup ${YONA_BASE}/bin/yona > ${YONA_HOME}/logs/server.log 2>&1 &
@@ -273,7 +275,12 @@ kill -9 $pid
 rm -rf /data/yona/data/RUNNING_PID
 ```
 
-#### Upgrade 
+이제 접속하면 아래와 같은 화면을 보실 수 있습니다.
+
+![yona-install-02.png](https://collab.oyarr.com/files/144)
+
+
+#### Upgrade
 
 위의 구조에서는 Upgrade도 아주 쉽습니다.
 
@@ -313,8 +320,8 @@ JAVA_OPTS="${JAVA_OPTS} -Djava.awt.headless=true"
 JAVA_OPTS="${JAVA_OPTS} -Djava.net.preferIPv4Stack=true"
 JAVA_OPTS="${JAVA_OPTS} -Dhttp.port=39000"
 JAVA_OPTS="${JAVA_OPTS} -Dyona.home=${YONA_HOME}"
-# JAVA_OPTS="${JAVA_OPTS} -Dconfig.file=/home/yona/data/conf/application.conf"
-# JAVA_OPTS="${JAVA_OPTS} -Dlogger.file=/home/yona/data/conf/application-logger.xml"
+# JAVA_OPTS="${JAVA_OPTS} -Dconfig.file=/data/yona/data/conf/application.conf"
+# JAVA_OPTS="${JAVA_OPTS} -Dlogger.file=/data/yona/data/conf/application-logger.xml"
 export JAVA_OPTS
 
 nohup ${YONA_BASE}/bin/yona > ${YONA_HOME}/logs/server.log 2>&1 &
